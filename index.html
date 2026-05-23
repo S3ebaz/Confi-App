@@ -4,119 +4,68 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="theme-color" content="#080b12"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-<meta name="apple-mobile-web-app-title" content="ConfiAPP"/>
-<meta name="description" content="Analiza la seguridad y permisos de tus aplicaciones instaladas"/>
-<link rel="manifest" href="manifest.json"/>
-<link rel="apple-touch-icon" href="icon-192.svg"/>
 <title>ConfiAPP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#080b12;
-  --bg2:#0e1320;
-  --bg3:#131926;
-  --bg4:#1a2133;
-  --border:#ffffff0d;
-  --border2:#ffffff18;
-  --border3:#ffffff28;
-  --text:#eef0f8;
-  --text2:#7a84a8;
-  --text3:#3d4562;
-  --red:#ff3d5a;
-  --red-bg:#ff3d5a0c;
-  --red-border:#ff3d5a28;
-  --red-glow:rgba(255,61,90,0.15);
-  --orange:#ff7c3d;
-  --orange-bg:#ff7c3d0c;
-  --orange-border:#ff7c3d28;
-  --yellow:#f5c542;
-  --yellow-bg:#f5c5420c;
-  --yellow-border:#f5c54228;
-  --green:#2ddc8a;
-  --green-bg:#2ddc8a0c;
-  --green-border:#2ddc8a28;
-  --blue:#4f8ef7;
-  --blue-bg:#4f8ef70c;
-  --blue-border:#4f8ef728;
-  --teal:#00d4c8;
-  --teal-bg:#00d4c80c;
-  --teal-border:#00d4c828;
-  --purple:#a855f7;
-  --purple-bg:#a855f70c;
-  --purple-border:#a855f728;
-  --radius:16px;
-  --radius-sm:10px;
-  --radius-xs:7px;
-  --font:'Outfit',sans-serif;
-  --mono:'JetBrains Mono',monospace;
-  --safe-top:env(safe-area-inset-top);
-  --safe-bot:env(safe-area-inset-bottom);
-  --safe-left:env(safe-area-inset-left);
-  --safe-right:env(safe-area-inset-right);
+  --bg:#080b12;--bg2:#0e1320;--bg3:#131926;--bg4:#1a2133;
+  --border:#ffffff0d;--border2:#ffffff18;--border3:#ffffff28;
+  --text:#eef0f8;--text2:#7a84a8;--text3:#3d4562;
+  --red:#ff3d5a;--red-bg:#ff3d5a0c;--red-border:#ff3d5a28;
+  --orange:#ff7c3d;--orange-bg:#ff7c3d0c;--orange-border:#ff7c3d28;
+  --yellow:#f5c542;--yellow-bg:#f5c5420c;--yellow-border:#f5c54228;
+  --green:#2ddc8a;--green-bg:#2ddc8a0c;--green-border:#2ddc8a28;
+  --blue:#4f8ef7;--blue-bg:#4f8ef70c;--blue-border:#4f8ef728;
+  --radius:16px;--radius-sm:10px;--radius-xs:7px;
+  --font:'Outfit',sans-serif;--mono:'JetBrains Mono',monospace;
+  --safe-top:env(safe-area-inset-top);--safe-bot:env(safe-area-inset-bottom);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);overflow-x:hidden}
-body{
-  font-family:var(--font);color:var(--text);background:var(--bg);
-  min-height:100dvh;max-width:440px;margin:0 auto;
-  padding-bottom:calc(28px + var(--safe-bot));
-}
+body{font-family:var(--font);color:var(--text);background:var(--bg);min-height:100dvh;padding-bottom:calc(28px + var(--safe-bot))}
 
-/* ── TOPBAR ── */
+/* TOPBAR */
 .topbar{
   position:sticky;top:0;z-index:100;
-  background:rgba(8,11,18,0.85);
-  border-bottom:0.5px solid var(--border2);
+  background:rgba(8,11,18,0.9);border-bottom:0.5px solid var(--border2);
   padding:calc(14px + var(--safe-top)) 18px 14px;
   display:flex;align-items:center;gap:12px;
-  backdrop-filter:blur(24px) saturate(180%);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
 }
 .topbar-logo{
   width:36px;height:36px;border-radius:10px;
-  background:linear-gradient(135deg,var(--blue) 0%,var(--teal) 100%);
+  background:linear-gradient(135deg,var(--blue),#00d4c8);
   display:flex;align-items:center;justify-content:center;
-  font-size:18px;flex-shrink:0;
-  box-shadow:0 0 16px rgba(79,142,247,0.35);
+  font-size:18px;flex-shrink:0;box-shadow:0 0 16px rgba(79,142,247,.35);
 }
-.topbar-text{}
 .topbar-title{font-size:17px;font-weight:700;letter-spacing:-.4px;line-height:1}
 .topbar-sub{font-size:10px;color:var(--text2);font-family:var(--mono);margin-top:3px;letter-spacing:.04em}
 .scan-btn{
   margin-left:auto;
-  background:linear-gradient(135deg,var(--blue),var(--teal));
+  background:linear-gradient(135deg,var(--blue),#00d4c8);
   color:#fff;border:none;border-radius:var(--radius-sm);
-  padding:9px 18px;font-size:13px;font-weight:600;
-  font-family:var(--font);cursor:pointer;letter-spacing:.2px;
-  box-shadow:0 0 12px rgba(79,142,247,0.3);
-  transition:opacity .15s,transform .1s,box-shadow .15s;
+  padding:9px 18px;font-size:13px;font-weight:600;font-family:var(--font);
+  cursor:pointer;box-shadow:0 0 12px rgba(79,142,247,.3);
+  transition:opacity .15s,transform .1s;
 }
 .scan-btn:active{opacity:.8;transform:scale(.96)}
-.scan-btn.scanning{opacity:.6;pointer-events:none}
+.scan-btn:disabled{opacity:.5;pointer-events:none}
 
-/* ── INSTALL BANNER ── */
-.install-banner{
+/* DEVICE INFO */
+.device-bar{
   margin:12px 18px 0;
-  background:linear-gradient(135deg,rgba(79,142,247,0.08),rgba(0,212,200,0.06));
-  border:0.5px solid var(--blue-border);
-  border-radius:var(--radius);padding:14px;
-  display:none;
+  background:var(--bg2);border:0.5px solid var(--border2);
+  border-radius:var(--radius-sm);padding:10px 14px;
+  display:flex;align-items:center;gap:10px;
 }
-.install-banner.show{display:block}
-.ib-title{font-size:13px;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:6px}
-.ib-sub{font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.55}
-.ib-btn{
-  background:var(--blue);color:#fff;border:none;
-  border-radius:var(--radius-xs);padding:10px 18px;
-  font-family:var(--font);font-size:13px;font-weight:600;
-  cursor:pointer;width:100%;
-}
+.device-icon{font-size:20px}
+.device-info{flex:1}
+.device-name{font-size:13px;font-weight:600}
+.device-meta{font-size:11px;color:var(--text2);font-family:var(--mono);margin-top:2px}
 
-/* ── SEARCH ── */
+/* SEARCH */
 .search-wrap{padding:14px 18px 0}
 .search-box{
   display:flex;align-items:center;gap:10px;
@@ -126,23 +75,16 @@ body{
 }
 .search-box:focus-within{border-color:var(--border3)}
 .search-box svg{width:15px;height:15px;flex-shrink:0;opacity:.35}
-.search-box input{
-  flex:1;background:transparent;border:none;outline:none;
-  font-family:var(--font);font-size:14px;color:var(--text);
-}
+.search-box input{flex:1;background:transparent;border:none;outline:none;font-family:var(--font);font-size:14px;color:var(--text)}
 .search-box input::placeholder{color:var(--text3)}
 
-/* ── FILTER CHIPS ── */
-.filter-row{
-  display:flex;gap:6px;padding:12px 18px 0;
-  overflow-x:auto;scrollbar-width:none;
-}
+/* FILTERS */
+.filter-row{display:flex;gap:6px;padding:12px 18px 0;overflow-x:auto;scrollbar-width:none}
 .filter-row::-webkit-scrollbar{display:none}
 .fchip{
   flex-shrink:0;font-size:11px;font-weight:600;padding:5px 12px;
   border-radius:20px;cursor:pointer;border:0.5px solid var(--border2);
-  background:var(--bg2);color:var(--text2);
-  font-family:var(--mono);letter-spacing:.03em;
+  background:var(--bg2);color:var(--text2);font-family:var(--mono);
   transition:all .15s;
 }
 .fchip.active{background:var(--bg4);color:var(--text);border-color:var(--border3)}
@@ -151,66 +93,51 @@ body{
 .fchip.fc-y.active{background:var(--yellow-bg);color:var(--yellow);border-color:var(--yellow-border)}
 .fchip.fc-g.active{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
 
-/* ── PROGRESS ── */
+/* PROGRESS */
 .prog-wrap{padding:14px 18px 0;display:none}
 .prog-track{height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
-.prog-fill{
-  height:100%;
-  background:linear-gradient(90deg,var(--blue),var(--teal),var(--purple));
-  border-radius:2px;transition:width .25s ease;width:0%;
-}
-.prog-label{
-  font-size:10px;color:var(--text2);font-family:var(--mono);
-  margin-top:7px;letter-spacing:.05em;
-}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),#00d4c8,var(--yellow));border-radius:2px;transition:width .25s;width:0%}
+.prog-label{font-size:10px;color:var(--text2);font-family:var(--mono);margin-top:7px}
 
-/* ── STATS ── */
-.stats-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:8px;padding:14px 18px;
-  display:none;
-}
+/* STATS */
+.stats-grid{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 18px}
 .stat-card{
   background:var(--bg2);border:0.5px solid var(--border);
   border-radius:var(--radius-sm);padding:11px 6px;text-align:center;
-  cursor:pointer;transition:border-color .15s,background .15s;
+  cursor:pointer;transition:all .15s;
 }
-.stat-card:active{background:var(--bg3)}
-.stat-card.active-filter{border-color:var(--active-color);background:var(--active-bg)}
 .stat-n{font-size:22px;font-weight:700;font-family:var(--mono);line-height:1}
 .stat-l{font-size:9px;color:var(--text2);margin-top:3px;line-height:1.3;font-weight:500}
 .sn-r{color:var(--red)}.sn-o{color:var(--orange)}.sn-y{color:var(--yellow)}.sn-g{color:var(--green)}
 
-/* ── SECTION LABEL ── */
-.sec{
-  font-size:9px;font-weight:700;color:var(--text3);
-  letter-spacing:.12em;text-transform:uppercase;
-  font-family:var(--mono);padding:0 18px 10px;
-}
+/* SEC LABEL */
+.sec{font-size:9px;font-weight:700;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono);padding:0 18px 10px}
 
-/* ── APP LIST ── */
+/* APP LIST */
 .app-list{display:flex;flex-direction:column;gap:6px;padding:0 18px}
 .app-row{
   background:var(--bg2);border:0.5px solid var(--border);
   border-radius:var(--radius);padding:14px;
   display:flex;align-items:center;gap:12px;
-  cursor:pointer;transition:border-color .15s,background .15s,transform .1s;
+  cursor:pointer;transition:all .15s;
 }
 .app-row:active{background:var(--bg3);transform:scale(.99)}
 .app-row.sel{border-color:var(--sel-color,var(--blue));background:var(--sel-bg,var(--blue-bg))}
-.app-icon{
+.app-icon-wrap{
   width:44px;height:44px;border-radius:12px;
+  overflow:hidden;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
-  font-size:22px;flex-shrink:0;border:0.5px solid;
+  font-size:18px;font-weight:700;color:#fff;
+  border:0.5px solid var(--border2);
 }
+.app-icon-wrap img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .app-info{flex:1;min-width:0}
 .app-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app-cat{font-size:11px;color:var(--text2);margin-top:2px;font-family:var(--mono);letter-spacing:.02em}
-.risk-badge{
-  font-size:10px;font-weight:700;padding:4px 10px;
-  border-radius:20px;border:0.5px solid;white-space:nowrap;flex-shrink:0;
-  font-family:var(--mono);letter-spacing:.05em;
-}
+.app-cat{font-size:11px;color:var(--text2);margin-top:2px;font-family:var(--mono)}
+.score-bar-wrap{margin-top:5px;display:flex;align-items:center;gap:8px}
+.score-bar-track{flex:1;height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:2px;transition:width .6s}
+.risk-badge{font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;border:0.5px solid;white-space:nowrap;flex-shrink:0;font-family:var(--mono)}
 .rb-r{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}
 .rb-o{background:var(--orange-bg);color:var(--orange);border-color:var(--orange-border)}
 .rb-y{background:var(--yellow-bg);color:var(--yellow);border-color:var(--yellow-border)}
@@ -218,203 +145,113 @@ body{
 .rb-none{font-size:11px;color:var(--text3);font-family:var(--mono)}
 .chev{width:14px;height:14px;opacity:.2;flex-shrink:0}
 
-/* ── SCORE BAR ── */
-.score-bar-wrap{margin-top:5px;display:flex;align-items:center;gap:8px}
-.score-bar-track{flex:1;height:3px;background:var(--border2);border-radius:2px;overflow:hidden}
-.score-bar-fill{height:100%;border-radius:2px;transition:width .6s ease}
+/* LOADING STATE */
+.loading-state{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:60px 20px;gap:16px;
+}
+.loading-ring{
+  width:48px;height:48px;border:3px solid var(--border2);
+  border-top-color:var(--blue);border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:14px;color:var(--text2);text-align:center;line-height:1.6}
 
-/* ── SHEET ── */
+/* EMPTY */
+.empty{padding:44px 20px;text-align:center}
+.empty-icon{font-size:32px;margin-bottom:8px;opacity:.4}
+.empty-text{font-size:13px;color:var(--text3)}
+
+/* SHEET */
 .sheet-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;
+  position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;
   opacity:0;pointer-events:none;transition:opacity .25s;
   backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
 }
 .sheet-overlay.open{opacity:1;pointer-events:all}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:201;
-  max-width:440px;margin:0 auto;
-  background:var(--bg2);
-  border-radius:22px 22px 0 0;
-  border:0.5px solid var(--border2);
-  border-bottom:none;
+  background:var(--bg2);border-radius:22px 22px 0 0;
+  border:0.5px solid var(--border2);border-bottom:none;
   max-height:92dvh;overflow-y:auto;
   transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,0,1);
   padding-bottom:calc(24px + var(--safe-bot));
 }
 .sheet.open{transform:translateY(0)}
-.sheet-handle{
-  width:40px;height:4px;
-  background:var(--border2);border-radius:2px;
-  margin:14px auto 0;
-}
-
-/* sheet header */
-.sheet-head{
-  padding:16px 20px 16px;
-  border-bottom:0.5px solid var(--border);
-}
+.sheet-handle{width:40px;height:4px;background:var(--border2);border-radius:2px;margin:14px auto 0}
+.sheet-head{padding:16px 20px;border-bottom:0.5px solid var(--border)}
 .sheet-top-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
-.sheet-icon{
+.sheet-icon-wrap{
   width:56px;height:56px;border-radius:14px;
+  overflow:hidden;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
-  font-size:28px;flex-shrink:0;border:0.5px solid;
+  font-size:24px;font-weight:700;color:#fff;
+  border:0.5px solid var(--border2);
 }
+.sheet-icon-wrap img{width:100%;height:100%;object-fit:cover;border-radius:14px}
 .sheet-info{flex:1;min-width:0}
 .sheet-name{font-size:20px;font-weight:700;letter-spacing:-.3px;line-height:1.1}
 .sheet-cat{font-size:12px;color:var(--text2);margin-top:4px;font-family:var(--mono)}
-.sheet-meta{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
-.meta-pill{
-  font-size:10px;font-family:var(--mono);color:var(--text3);
-  padding:2px 8px;border:0.5px solid var(--border);
-  border-radius:20px;
-}
-.score-block{
-  flex-shrink:0;text-align:center;
-  width:58px;
-}
-.score-ring{
-  width:54px;height:54px;border-radius:50%;
-  border:2px solid;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  margin:0 auto;
-}
+.sheet-pkg{font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:3px;word-break:break-all}
+.sheet-meta{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.meta-pill{font-size:10px;font-family:var(--mono);color:var(--text3);padding:2px 8px;border:0.5px solid var(--border);border-radius:20px}
+.score-ring{width:54px;height:54px;border-radius:50%;border:2px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
 .score-n{font-size:18px;font-weight:700;font-family:var(--mono);line-height:1}
 .score-lbl{font-size:8px;letter-spacing:.06em;opacity:.6;font-weight:500}
 .sr-r{border-color:var(--red);color:var(--red)}
 .sr-o{border-color:var(--orange);color:var(--orange)}
 .sr-y{border-color:var(--yellow);color:var(--yellow)}
 .sr-g{border-color:var(--green);color:var(--green)}
-
-/* global score bar in header */
-.global-bar{
-  background:var(--bg3);border-radius:var(--radius-xs);
-  padding:10px 12px;
-}
+.global-bar{background:var(--bg3);border-radius:var(--radius-xs);padding:10px 12px}
 .gb-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
 .gb-label{font-size:11px;font-weight:600;color:var(--text2)}
 .gb-score{font-size:12px;font-weight:700;font-family:var(--mono)}
 .gb-track{height:5px;background:var(--border2);border-radius:3px;overflow:hidden}
-.gb-fill{height:100%;border-radius:3px;transition:width .8s ease}
+.gb-fill{height:100%;border-radius:3px;transition:width .8s}
 
-/* sheet body */
 .sheet-body{padding:16px 20px}
-.sub-sec{
-  font-size:9px;font-weight:700;color:var(--text3);
-  letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono);
-  margin-bottom:10px;margin-top:16px;
-}
+.sub-sec{font-size:9px;font-weight:700;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono);margin-bottom:10px;margin-top:16px}
 .sub-sec:first-child{margin-top:0}
 
-/* permission chips */
 .perm-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pchip{
-  font-size:11px;padding:5px 11px;border-radius:20px;
-  border:0.5px solid;font-family:var(--mono);
-  display:flex;align-items:center;gap:5px;
-}
+.pchip{font-size:11px;padding:5px 11px;border-radius:20px;border:0.5px solid;font-family:var(--mono);display:flex;align-items:center;gap:5px}
 .pc-r{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
 .pc-o{background:var(--orange-bg);border-color:var(--orange-border);color:var(--orange)}
 .pc-g{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
-.pc-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.pc-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:currentColor}
 
-/* warnings */
-.warn-stack{display:flex;flex-direction:column;gap:8px}
-.warn-card{
-  border-radius:var(--radius-sm);padding:13px;
-  border:0.5px solid;
-  display:flex;gap:10px;
+/* Known flag warning */
+.known-flag{
+  background:var(--red-bg);border:0.5px solid var(--red-border);
+  border-radius:var(--radius-sm);padding:12px;
+  display:flex;gap:10px;align-items:flex-start;margin-bottom:0;
 }
-.wc-r{background:var(--red-bg);border-color:var(--red-border)}
-.wc-o{background:var(--orange-bg);border-color:var(--orange-border)}
-.wc-b{background:var(--blue-bg);border-color:var(--blue-border)}
-.wc-g{background:var(--green-bg);border-color:var(--green-border)}
-.w-icon{
-  width:22px;height:22px;border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;
-  font-family:var(--mono);
-}
-.wi-r{background:var(--red);color:#fff}
-.wi-o{background:var(--orange);color:#fff}
-.wi-b{background:var(--blue);color:#fff}
-.wi-g{background:var(--green);color:#000}
-.w-body h4{font-size:13px;font-weight:600;line-height:1.2;margin-bottom:4px}
-.wt-r{color:var(--red)}.wt-o{color:var(--orange)}.wt-b{color:var(--blue)}.wt-g{color:var(--green)}
-.w-body p{font-size:12px;color:var(--text2);line-height:1.6}
-.w-fix{margin-top:6px;font-size:12px;font-weight:500;color:var(--text);display:flex;gap:5px;align-items:flex-start}
-.w-fix::before{content:"→";flex-shrink:0;opacity:.6}
+.kf-icon{font-size:18px;flex-shrink:0}
+.kf-body h4{font-size:13px;font-weight:600;color:var(--red);margin-bottom:3px}
+.kf-body p{font-size:12px;color:var(--text2);line-height:1.55}
 
-/* AI card */
-.ai-card{
-  background:var(--bg3);border:0.5px solid var(--border2);
-  border-radius:var(--radius);padding:14px;
-}
-.ai-header{
-  display:flex;align-items:center;gap:8px;margin-bottom:10px;
-}
-.ai-dot{
-  width:8px;height:8px;border-radius:50%;
-  background:linear-gradient(135deg,var(--blue),var(--teal));
-  animation:aiPulse 2s ease-in-out infinite;
-  flex-shrink:0;
-}
-@keyframes aiPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
-.ai-label-text{
-  font-size:9px;font-weight:700;color:var(--text2);
-  letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono);
-}
-.ai-text{font-size:13px;line-height:1.75;color:var(--text)}
-.ai-loading{
-  font-size:13px;color:var(--text3);
-  display:flex;align-items:center;gap:8px;
-}
-.ai-spin{
-  width:14px;height:14px;border:1.5px solid var(--border2);
-  border-top-color:var(--blue);border-radius:50%;
-  animation:spin .7s linear infinite;flex-shrink:0;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* data collected */
-.data-tags{display:flex;flex-wrap:wrap;gap:6px}
-.dtag{
-  font-size:10px;font-family:var(--mono);
-  padding:4px 10px;border-radius:20px;
-  background:var(--bg3);border:0.5px solid var(--border2);
-  color:var(--text2);
-}
-
-/* stats row in sheet */
-.stat-row-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat-mini{
-  background:var(--bg3);border:0.5px solid var(--border);
-  border-radius:var(--radius-sm);padding:10px 12px;
-}
-.sm-label{font-size:10px;color:var(--text3);font-family:var(--mono);letter-spacing:.04em;margin-bottom:3px}
+.stat-row-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat-mini{background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+.sm-label{font-size:10px;color:var(--text3);font-family:var(--mono);margin-bottom:3px}
 .sm-value{font-size:15px;font-weight:600;font-family:var(--mono)}
 
-/* action buttons */
+/* AI */
+.ai-card{background:var(--bg3);border:0.5px solid var(--border2);border-radius:var(--radius);padding:14px}
+.ai-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#00d4c8);animation:aiPulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes aiPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+.ai-label-text{font-size:9px;font-weight:700;color:var(--text2);letter-spacing:.12em;text-transform:uppercase;font-family:var(--mono)}
+.ai-text{font-size:13px;line-height:1.75;color:var(--text)}
+.ai-loading{font-size:13px;color:var(--text3);display:flex;align-items:center;gap:8px}
+.ai-spin{width:14px;height:14px;border:1.5px solid var(--border2);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+
 .action-row{display:flex;flex-direction:column;gap:8px}
-.act-btn{
-  width:100%;padding:15px;border-radius:var(--radius-sm);
-  font-family:var(--font);font-size:14px;font-weight:600;
-  cursor:pointer;transition:opacity .15s,transform .1s;
-  text-align:center;border:none;letter-spacing:.1px;
-}
+.act-btn{width:100%;padding:15px;border-radius:var(--radius-sm);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s;text-align:center;border:none}
 .act-btn:active{opacity:.8;transform:scale(.98)}
 .ab-danger{background:linear-gradient(135deg,var(--red),#ff6080);color:#fff}
 .ab-orange{background:linear-gradient(135deg,var(--orange),#ffb83d);color:#fff}
-.ab-outline{
-  background:transparent;color:var(--text);
-  border:0.5px solid var(--border3);
-}
-
-/* empty state */
-.empty{padding:44px 20px;text-align:center}
-.empty-icon{font-size:32px;margin-bottom:8px;opacity:.4}
-.empty-text{font-size:13px;color:var(--text3)}
-
-/* scrollbar in sheet */
+.ab-outline{background:transparent;color:var(--text);border:0.5px solid var(--border3)}
 .sheet::-webkit-scrollbar{width:0}
 </style>
 </head>
@@ -422,17 +259,19 @@ body{
 
 <div class="topbar">
   <div class="topbar-logo">🛡️</div>
-  <div class="topbar-text">
+  <div>
     <div class="topbar-title">ConfiAPP</div>
-    <div class="topbar-sub">Analizador de seguridad</div>
+    <div class="topbar-sub" id="topbar-sub">Analizador de seguridad</div>
   </div>
-  <button class="scan-btn" id="scan-btn" onclick="scanAll()">Analizar</button>
+  <button class="scan-btn" id="scan-btn" onclick="startScan()">Analizar</button>
 </div>
 
-<div class="install-banner" id="install-banner">
-  <div class="ib-title">📲 Instala ConfiAPP</div>
-  <div class="ib-sub">Agrégala a tu pantalla de inicio para acceso rápido sin abrir el navegador.</div>
-  <button class="ib-btn" id="install-btn">Instalar ahora</button>
+<div class="device-bar" id="device-bar" style="display:none">
+  <div class="device-icon">📱</div>
+  <div class="device-info">
+    <div class="device-name" id="device-name">Cargando...</div>
+    <div class="device-meta" id="device-meta">Android</div>
+  </div>
 </div>
 
 <div class="search-wrap">
@@ -444,36 +283,33 @@ body{
   </div>
 </div>
 
-<div class="filter-row" id="filter-row">
-  <div class="fchip active" data-filter="all" onclick="setFilter('all',this)">Todas</div>
-  <div class="fchip fc-r" data-filter="alto" onclick="setFilter('alto',this)">⬤ Alto</div>
-  <div class="fchip fc-o" data-filter="medio" onclick="setFilter('medio',this)">⬤ Medio</div>
-  <div class="fchip fc-y" data-filter="bajo" onclick="setFilter('bajo',this)">⬤ Bajo</div>
-  <div class="fchip fc-g" data-filter="seguro" onclick="setFilter('seguro',this)">⬤ Seguro</div>
+<div class="filter-row">
+  <div class="fchip active" data-f="all" onclick="setFilter('all',this)">Todas</div>
+  <div class="fchip fc-r" data-f="alto" onclick="setFilter('alto',this)">⬤ Alto</div>
+  <div class="fchip fc-o" data-f="medio" onclick="setFilter('medio',this)">⬤ Medio</div>
+  <div class="fchip fc-y" data-f="bajo" onclick="setFilter('bajo',this)">⬤ Bajo</div>
+  <div class="fchip fc-g" data-f="seguro" onclick="setFilter('seguro',this)">⬤ Seguro</div>
 </div>
 
 <div class="prog-wrap" id="prog-wrap">
   <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
-  <div class="prog-label" id="prog-label">Escaneando...</div>
+  <div class="prog-label" id="prog-label">Leyendo apps instaladas...</div>
 </div>
 
 <div class="stats-grid" id="stats-grid">
-  <div class="stat-card" onclick="setFilter('alto',null)" id="sc-r" style="--active-color:var(--red);--active-bg:var(--red-bg)">
-    <div class="stat-n sn-r" id="sr">0</div><div class="stat-l">Riesgo alto</div>
-  </div>
-  <div class="stat-card" onclick="setFilter('medio',null)" id="sc-o" style="--active-color:var(--orange);--active-bg:var(--orange-bg)">
-    <div class="stat-n sn-o" id="so">0</div><div class="stat-l">Riesgo medio</div>
-  </div>
-  <div class="stat-card" onclick="setFilter('bajo',null)" id="sc-y" style="--active-color:var(--yellow);--active-bg:var(--yellow-bg)">
-    <div class="stat-n sn-y" id="sy">0</div><div class="stat-l">Riesgo bajo</div>
-  </div>
-  <div class="stat-card" onclick="setFilter('seguro',null)" id="sc-g" style="--active-color:var(--green);--active-bg:var(--green-bg)">
-    <div class="stat-n sn-g" id="sg">0</div><div class="stat-l">Seguras</div>
-  </div>
+  <div class="stat-card" onclick="setFilter('alto',null)"><div class="stat-n sn-r" id="sr">0</div><div class="stat-l">Riesgo alto</div></div>
+  <div class="stat-card" onclick="setFilter('medio',null)"><div class="stat-n sn-o" id="so">0</div><div class="stat-l">Riesgo medio</div></div>
+  <div class="stat-card" onclick="setFilter('bajo',null)"><div class="stat-n sn-y" id="sy">0</div><div class="stat-l">Riesgo bajo</div></div>
+  <div class="stat-card" onclick="setFilter('seguro',null)"><div class="stat-n sn-g" id="sg">0</div><div class="stat-l">Seguras</div></div>
 </div>
 
 <div class="sec" id="sec-label" style="padding-top:14px">APLICACIONES INSTALADAS</div>
-<div class="app-list" id="app-list"></div>
+<div class="app-list" id="app-list">
+  <div class="loading-state" id="initial-state">
+    <div style="font-size:48px">🛡️</div>
+    <div class="loading-text">Toca <strong>Analizar</strong> para escanear<br>las apps instaladas en este dispositivo</div>
+  </div>
+</div>
 
 <!-- Sheet -->
 <div class="sheet-overlay" id="overlay" onclick="closeSheet()"></div>
@@ -484,219 +320,228 @@ body{
 </div>
 
 <script>
-/* ── DATA ── */
-const APPS=[
-  {id:1,name:"Instagram",cat:"redes sociales",icon:"📸",color:"#C13584",risk:"alto",score:82,
-   size:"48 MB",updated:"Abr 2026",conns:47,
-   perms:[{n:"Cámara",l:"r"},{n:"Micrófono",l:"r"},{n:"Ubicación exacta",l:"r"},{n:"Contactos",l:"o"},{n:"Almacenamiento",l:"g"},{n:"Seguimiento inter-apps",l:"r"}],
-   data:["Historial de navegación","Localización GPS","Datos de contactos","Fotos y videos","ID del dispositivo","Perfil publicitario"],
-   warns:[
-     {l:"r",t:"Seguimiento activo entre apps",d:"Registra tu actividad fuera de Instagram para construir un perfil publicitario. Incluso cuando no tienes la app abierta.",fix:"Ajustes → Privacidad → Seguimiento → Desactivar."},
-     {l:"r",t:"Ubicación exacta en segundo plano",d:"Accede a coordenadas GPS precisas incluso mientras la app corre en segundo plano, enviándolas a servidores de Meta.",fix:"Ajustes → Instagram → Ubicación → Solo al usar la app → aproximada."},
-     {l:"o",t:"Micrófono con acceso extendido",d:"Puede activar el micrófono cuando la app está en segundo plano en algunas versiones.",fix:"Ajustes → Instagram → Micrófono → Solo al usar."},
-     {l:"b",t:"Lectura completa de contactos",d:"Lee nombres, teléfonos y correos de toda tu agenda para sugerencias sociales."}
-   ]},
-  {id:2,name:"TikTok",cat:"entretenimiento",icon:"🎵",color:"#010101",risk:"alto",score:91,
-   size:"130 MB",updated:"Mar 2026",conns:89,
-   perms:[{n:"Cámara",l:"r"},{n:"Micrófono",l:"r"},{n:"Portapapeles",l:"r"},{n:"Contactos",l:"o"},{n:"Ubicación",l:"o"},{n:"Red WiFi",l:"g"}],
-   data:["Biometría facial y voz","Portapapeles completo","IMEI del dispositivo","Apps instaladas","Patrones de comportamiento","Red WiFi"],
-   warns:[
-     {l:"r",t:"Lectura automática del portapapeles",d:"Accede a todo lo que copias incluyendo contraseñas y códigos bancarios, sin notificarte.",fix:"Actualiza la app. Si persiste, usa solo la versión web desde Safari/Chrome."},
-     {l:"r",t:"Recolección masiva de datos del dispositivo",d:"Registra modelo, dirección MAC, lista de apps instaladas, red WiFi y patrones de uso para crear un perfil único.",fix:"La única solución completa es desinstalar. Usa la versión web si lo necesitas."},
-     {l:"o",t:"Sincronización forzada de contactos",d:"Sube tu agenda aunque no uses la función de encontrar amigos.",fix:"Perfil → Ajustes → Privacidad → Sincronización de contactos → OFF."},
-     {l:"r",t:"Reconocimiento facial en videos",d:"Analiza biometría facial de todos los videos que grabas o subes."}
-   ]},
-  {id:3,name:"WhatsApp",cat:"mensajería",icon:"💬",color:"#25D366",risk:"medio",score:45,
-   size:"38 MB",updated:"Abr 2026",conns:12,
-   perms:[{n:"Cámara",l:"o"},{n:"Micrófono",l:"o"},{n:"Contactos",l:"o"},{n:"Almacenamiento",l:"g"},{n:"Notificaciones",l:"g"}],
-   data:["Número telefónico","Lista de contactos","Metadatos de mensajes","Hora y frecuencia de conexión"],
-   warns:[
-     {l:"o",t:"Metadatos compartidos con Meta",d:"Aunque los mensajes van cifrados, los metadatos (con quién, cuándo, desde dónde) se comparten con Facebook.",fix:"Ajustes → Privacidad → Avanzado → Protección de IP en llamadas: Activar."},
-     {l:"b",t:"Copia de seguridad sin cifrado E2E",d:"Las copias en Google Drive o iCloud no tienen el mismo nivel de protección que los mensajes.",fix:"Ajustes → Chats → Copia de seguridad → Cifrado extremo a extremo: Activar."},
-     {l:"g",t:"Cifrado E2E activo en mensajes",d:"Todos los mensajes usan cifrado de extremo a extremo por defecto. Nadie más puede leerlos."},
-     {l:"g",t:"Sin publicidad dentro de la app",d:"WhatsApp no muestra anuncios dentro de la aplicación actualmente."}
-   ]},
-  {id:4,name:"Google Maps",cat:"navegación",icon:"🗺️",color:"#4285F4",risk:"medio",score:55,
-   size:"58 MB",updated:"Abr 2026",conns:23,
-   perms:[{n:"Ubicación exacta",l:"r"},{n:"Historial ubicación",l:"r"},{n:"Micrófono",l:"o"},{n:"Almacenamiento",l:"g"}],
-   data:["Historial completo de ubicaciones","Rutas frecuentes","Búsquedas de lugares","Duración en cada lugar"],
-   warns:[
-     {l:"o",t:"Historial de ubicación en servidores Google",d:"Google almacena indefinidamente todos tus desplazamientos asociados a tu cuenta.",fix:"myactivity.google.com → Historial de ubicación → Desactivar y eliminar datos."},
-     {l:"b",t:"Rastreo en segundo plano",d:"Puede registrar tu posición aunque no estés usando la app activamente.",fix:"Ajustes → Privacidad → Ubicación → Solo al usar la app."},
-     {l:"g",t:"Sin acceso a contactos",d:"No requiere acceso a tu agenda de contactos para funcionar."},
-     {l:"g",t:"Modo incógnito disponible",d:"Puedes buscar y navegar en modo incógnito sin guardar historial."}
-   ]},
-  {id:5,name:"Spotify",cat:"música",icon:"🎧",color:"#1DB954",risk:"bajo",score:28,
-   size:"72 MB",updated:"Abr 2026",conns:8,
-   perms:[{n:"Micrófono",l:"o"},{n:"Almacenamiento",l:"g"},{n:"Bluetooth",l:"g"}],
-   data:["Historial de reproducción","Preferencias musicales","Dispositivo y plataforma"],
-   warns:[
-     {l:"b",t:"Micrófono solo para búsqueda por voz",d:"Solo activa el micrófono cuando presionas el ícono de búsqueda por voz explícitamente.",fix:"Puedes revocar el permiso de micrófono si no usas búsqueda por voz."},
-     {l:"g",t:"Sin acceso a contactos ni ubicación",d:"No solicita datos de ubicación ni agenda para operar."},
-     {l:"g",t:"Comunicación cifrada con TLS",d:"El historial de reproducción se sincroniza con cifrado TLS estándar."},
-     {l:"g",t:"Permisos mínimos necesarios",d:"Solo solicita los permisos estrictamente necesarios para su función principal."}
-   ]},
-  {id:6,name:"TrueCaller",cat:"utilidades",icon:"📞",color:"#0080FF",risk:"alto",score:88,
-   size:"42 MB",updated:"Feb 2026",conns:56,
-   perms:[{n:"Contactos",l:"r"},{n:"Llamadas",l:"r"},{n:"SMS",l:"r"},{n:"Ubicación",l:"o"},{n:"Almacenamiento",l:"g"}],
-   data:["Agenda completa de contactos","Historial de llamadas","Todos los SMS","IMEI del dispositivo","Número de teléfono"],
-   warns:[
-     {l:"r",t:"Sube toda tu agenda a servidores externos",d:"Carga automáticamente todos tus contactos sin posibilidad de exclusión. Estos datos se usan para su base de datos global.",fix:"Desinstalar. Solicitar eliminación de datos en truecaller.com/unlisting."},
-     {l:"r",t:"Acceso completo a SMS incluyendo OTPs",d:"Lee todos tus mensajes SMS incluyendo códigos de verificación bancarios y contraseñas de un solo uso.",fix:"Revocar permiso de SMS: Ajustes → TrueCaller → Permisos → SMS → Denegar."},
-     {l:"o",t:"Historial completo de llamadas",d:"Registra todas las llamadas entrantes y salientes para mejorar su identificador.",fix:"Considera usarlo solo bajo demanda, no como app de marcador predeterminada."}
-   ]},
-  {id:7,name:"1Password",cat:"seguridad",icon:"🔐",color:"#0094F5",risk:"seguro",score:5,
-   size:"30 MB",updated:"Abr 2026",conns:2,
-   perms:[{n:"Biometría",l:"g"},{n:"Portapapeles (temporal)",l:"g"},{n:"Autocompletar",l:"g"}],
-   data:["Solo datos cifrados localmente","Sin telemetría externa"],
-   warns:[
-     {l:"g",t:"Cifrado AES-256 local antes de sincronizar",d:"Tu bóveda se cifra en tu dispositivo antes de subir a la nube. Ni 1Password puede leer tus datos."},
-     {l:"g",t:"Sin seguimiento ni publicidad",d:"No recopila datos de comportamiento ni comparte información con terceros de ningún tipo."},
-     {l:"g",t:"Portapapeles con limpieza automática",d:"Las contraseñas copiadas se eliminan del portapapeles automáticamente tras 90 segundos."},
-     {l:"g",t:"Auditoría de seguridad independiente",d:"Recibe auditorías de seguridad regulares por terceros independientes."}
-   ]},
-  {id:8,name:"Facebook",cat:"redes sociales",icon:"👍",color:"#1877F2",risk:"alto",score:95,
-   size:"82 MB",updated:"Abr 2026",conns:112,
-   perms:[{n:"Cámara",l:"r"},{n:"Micrófono",l:"r"},{n:"Contactos",l:"r"},{n:"Ubicación exacta",l:"r"},{n:"SMS",l:"r"},{n:"Almacenamiento",l:"o"},{n:"Bluetooth",l:"o"},{n:"Historial llamadas",l:"r"}],
-   data:["Perfil político y religioso inferido","Reconocimiento facial","Historial web completo","Más de 1000 socios de datos","Biometría de voz","Actividad fuera de Facebook"],
-   warns:[
-     {l:"r",t:"Seguimiento web y app más extenso del mercado",d:"Facebook rastrea tu actividad en miles de sitios web y apps aunque no estés usando Facebook, mediante píxeles de seguimiento.",fix:"facebook.com → Configuración → Tu info en Facebook → Actividad fuera de Facebook → Borrar."},
-     {l:"r",t:"Reconocimiento facial en todas las fotos",d:"Analiza biométricamente todas las fotos donde apareces, incluso subidas por otros usuarios.",fix:"Configuración → Reconocimiento facial → Desactivar."},
-     {l:"r",t:"Perfiles de intereses políticos y religiosos",d:"Infiere y almacena información sobre tus creencias, preferencias políticas y orientación a partir de tu actividad."},
-     {l:"o",t:"Acceso al micrófono en segundo plano",d:"Ha sido acusado de escuchar conversaciones ambientales para publicidad, aunque no hay prueba pública concluyente.",fix:"Ajustes → Facebook → Micrófono → Solo al usar."}
-   ]},
-  {id:9,name:"Signal",cat:"mensajería",icon:"🔒",color:"#3A76F0",risk:"seguro",score:5,
-   size:"24 MB",updated:"Abr 2026",conns:1,
-   perms:[{n:"Cámara",l:"o"},{n:"Micrófono",l:"o"},{n:"Contactos",l:"o"},{n:"Almacenamiento",l:"g"}],
-   data:["Solo número de teléfono (hasheado)","Fecha de registro y última conexión (mínimo)"],
-   warns:[
-     {l:"g",t:"Cifrado E2E en todo: mensajes, llamadas, archivos",d:"Todo está cifrado de extremo a extremo. Ni Signal puede acceder a tu contenido."},
-     {l:"g",t:"Código fuente abierto y auditado",d:"El código es público y auditado regularmente por expertos independientes en seguridad."},
-     {l:"g",t:"Mínima retención de datos",d:"Signal guarda la fecha de registro y la última conexión. Nada más."},
-     {l:"g",t:"Sin publicidad, sin rastreo, sin monetización de datos",d:"Es una fundación sin fines de lucro. No tiene incentivo para recolectar tus datos."}
-   ]},
-  {id:10,name:"Chrome",cat:"navegador",icon:"🌐",color:"#4285F4",risk:"medio",score:58,
-   size:"67 MB",updated:"Abr 2026",conns:31,
-   perms:[{n:"Cámara",l:"o"},{n:"Micrófono",l:"o"},{n:"Ubicación",l:"o"},{n:"Almacenamiento",l:"g"}],
-   data:["Historial de navegación","Búsquedas","Contraseñas (cifradas)","Datos de formularios","Cookies de seguimiento"],
-   warns:[
-     {l:"o",t:"Sincronización de historial con cuenta Google",d:"Si estás conectado, tu historial y búsquedas se sincronizan con servidores de Google.",fix:"chrome://settings → Sincronización → Desactivar historial de navegación."},
-     {l:"b",t:"Cookies de seguimiento de terceros",d:"Por defecto permite cookies de seguimiento que rastrean tu actividad entre sitios web.",fix:"Ajustes → Privacidad → Bloquear cookies de terceros."},
-     {l:"g",t:"Safe Browsing activo",d:"Protección contra sitios maliciosos, phishing y malware actualizada constantemente."},
-     {l:"g",t:"Sandbox robusto",d:"Cada pestaña corre en un proceso aislado que limita el daño de código malicioso."}
-   ]},
-  {id:11,name:"Telegram",cat:"mensajería",icon:"✈️",color:"#229ED9",risk:"bajo",score:32,
-   size:"50 MB",updated:"Abr 2026",conns:7,
-   perms:[{n:"Cámara",l:"o"},{n:"Micrófono",l:"o"},{n:"Contactos",l:"o"},{n:"Almacenamiento",l:"g"}],
-   data:["Número de teléfono","Contactos (hasheados)","Dirección IP","Nombre de usuario"],
-   warns:[
-     {l:"b",t:"Chats regulares no tienen cifrado E2E por defecto",d:"Los chats normales se almacenan en servidores de Telegram (aunque cifrados). Solo los 'Chats secretos' usan E2E.",fix:"Para conversaciones sensibles usa siempre 'Nuevo chat secreto'."},
-     {l:"b",t:"IP expuesta en llamadas",d:"En llamadas de voz tu dirección IP puede ser visible para el otro participante.",fix:"Ajustes → Privacidad y seguridad → Llamadas → Usar proxy: Activar."},
-     {l:"g",t:"Servidores distribuidos en múltiples países",d:"No hay un único punto de fallo ni un único gobierno que pueda exigir todos los datos."},
-     {l:"g",t:"Autodestrucción de mensajes disponible",d:"Puedes configurar mensajes para que se eliminen automáticamente en todos los chats."}
-   ]},
-  {id:12,name:"Zoom",cat:"videoconferencia",icon:"📹",color:"#2D8CFF",risk:"bajo",score:35,
-   size:"98 MB",updated:"Mar 2026",conns:14,
-   perms:[{n:"Cámara",l:"o"},{n:"Micrófono",l:"o"},{n:"Almacenamiento",l:"g"},{n:"Contactos",l:"g"}],
-   data:["Video y audio de reuniones","Lista de participantes","Historial de reuniones","IP del dispositivo"],
-   warns:[
-     {l:"b",t:"Grabaciones en la nube sin cifrado E2E",d:"Las grabaciones almacenadas en la nube de Zoom no cuentan con cifrado de extremo a extremo por defecto.",fix:"Descarga grabaciones localmente y bórralas de la nube. Ajustes → Grabación en la nube."},
-     {l:"b",t:"Atención en reuniones (modo seguimiento)",d:"Los administradores de cuenta pueden activar un modo que detecta si no tienes enfocada la ventana de Zoom.",fix:"Verifica con tu administrador si esta función está activa en tu cuenta."},
-     {l:"g",t:"Cifrado E2E disponible en modo explícito",d:"Puedes activar cifrado E2E en reuniones, aunque limita algunas funciones como la nube.",fix:"Al crear reunión → Cifrado de extremo a extremo."},
-     {l:"g",t:"Salas de espera y controles de anfitrión",d:"El anfitrión tiene control total de quién puede entrar y participar en la reunión."}
-   ]}
-];
+/* ── ESTADO ── */
+let APPS = [];
+let scanned = false;
+let curApp = null;
+let activeFilter = "all";
+const aiCache = {};
+const iconCache = {};
 
 /* ── HELPERS ── */
-const RL=r=>({alto:"ALTO",medio:"MEDIO",bajo:"BAJO",seguro:"SEGURO"}[r]);
-const RBC=r=>({alto:"rb-r",medio:"rb-o",bajo:"rb-y",seguro:"rb-g"}[r]);
-const SRC=r=>({alto:"sr-r",medio:"sr-o",bajo:"sr-y",seguro:"sr-g"}[r]);
-const RSC=r=>({alto:"var(--red)",medio:"var(--orange)",bajo:"var(--yellow)",seguro:"var(--green)"}[r]);
-const RSBG=r=>({alto:"var(--red-bg)",medio:"var(--orange-bg)",bajo:"var(--yellow-bg)",seguro:"var(--green-bg)"}[r]);
-const PC=l=>({r:"pc-r",o:"pc-o",g:"pc-g"}[l]||"pc-g");
-const WCC=l=>({r:"wc-r",o:"wc-o",b:"wc-b",g:"wc-g"}[l]);
-const WIC=l=>({r:"wi-r",o:"wi-o",b:"wi-b",g:"wi-g"}[l]);
-const WTC=l=>({r:"wt-r",o:"wt-o",b:"wt-b",g:"wt-g"}[l]);
-const WSYM=l=>({r:"!",o:"!",b:"i",g:"✓"}[l]);
-const scoreColor=s=>s>=70?"var(--red)":s>=50?"var(--orange)":s>=30?"var(--yellow)":"var(--green)";
+const RL  = r => ({alto:"ALTO",medio:"MEDIO",bajo:"BAJO",seguro:"SEGURO"}[r]);
+const RBC = r => ({alto:"rb-r",medio:"rb-o",bajo:"rb-y",seguro:"rb-g"}[r]);
+const SRC = r => ({alto:"sr-r",medio:"sr-o",bajo:"sr-y",seguro:"sr-g"}[r]);
+const RSC = r => ({alto:"var(--red)",medio:"var(--orange)",bajo:"var(--yellow)",seguro:"var(--green)"}[r]);
+const RSBG= r => ({alto:"var(--red-bg)",medio:"var(--orange-bg)",bajo:"var(--yellow-bg)",seguro:"var(--green-bg)"}[r]);
+const PC  = l => ({r:"pc-r",o:"pc-o",g:"pc-g"}[l]||"pc-g");
+const SC  = s => s>=65?"var(--red)":s>=35?"var(--orange)":s>=15?"var(--yellow)":"var(--green)";
 
-let scanned=false,curApp=null,deferredPrompt=null,activeFilter="all";
-const aiCache={};
+/* Genera un color de fondo a partir del nombre para el avatar */
+function avatarBg(name) {
+  const colors = ["#1a237e","#1b5e20","#4a148c","#b71c1c","#e65100","#006064","#37474f","#4e342e","#1565c0","#283593"];
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) & 0xffffffff;
+  return colors[Math.abs(h) % colors.length];
+}
+
+/* ── SCAN ── */
+function startScan() {
+  const btn = document.getElementById("scan-btn");
+  btn.disabled = true;
+  btn.textContent = "Leyendo...";
+  document.getElementById("initial-state")?.remove();
+  document.getElementById("prog-wrap").style.display = "block";
+
+  const steps = [
+    "Leyendo apps instaladas...",
+    "Analizando permisos...",
+    "Calculando puntuaciones de riesgo...",
+    "Identificando apps peligrosas...",
+    "Preparando resultados..."
+  ];
+  let p = 0, step = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 18 + 5;
+    if (p > 85) p = 85;
+    document.getElementById("prog-fill").style.width = p + "%";
+    document.getElementById("prog-label").textContent = steps[Math.min(step++, steps.length - 1)];
+  }, 300);
+
+  // Mostrar info del dispositivo
+  try {
+    const deviceName = Android.getDeviceInfo();
+    const androidVer = Android.getAndroidVersion();
+    document.getElementById("device-name").textContent = deviceName;
+    document.getElementById("device-meta").textContent = "Android " + androidVer;
+    document.getElementById("device-bar").style.display = "flex";
+    document.getElementById("topbar-sub").textContent = deviceName;
+  } catch(e) {}
+
+  // Obtener apps del sistema nativo
+  setTimeout(() => {
+    try {
+      const raw = Android.getInstalledApps();
+      const parsed = JSON.parse(raw);
+
+      // Verificar si hay error
+      if (parsed.length > 0 && parsed[0].error) {
+        clearInterval(iv);
+        showError("Error al leer apps: " + parsed[0].error);
+        btn.disabled = false;
+        btn.textContent = "Reintentar";
+        return;
+      }
+
+      APPS = parsed;
+      clearInterval(iv);
+      document.getElementById("prog-fill").style.width = "100%";
+      document.getElementById("prog-label").textContent = `${APPS.length} aplicaciones analizadas`;
+
+      setTimeout(() => finishScan(), 400);
+    } catch(e) {
+      clearInterval(iv);
+      showError("No se pudieron leer las apps: " + e.message);
+      btn.disabled = false;
+      btn.textContent = "Reintentar";
+      document.getElementById("prog-wrap").style.display = "none";
+    }
+  }, 1800);
+}
+
+function finishScan() {
+  scanned = true;
+  document.getElementById("prog-wrap").style.display = "none";
+  document.getElementById("stats-grid").style.display = "grid";
+
+  const c = {alto:0,medio:0,bajo:0,seguro:0};
+  APPS.forEach(a => c[a.risk]++);
+  document.getElementById("sr").textContent = c.alto;
+  document.getElementById("so").textContent = c.medio;
+  document.getElementById("sy").textContent = c.bajo;
+  document.getElementById("sg").textContent = c.seguro;
+  document.getElementById("sec-label").textContent = `${APPS.length} APPS ANALIZADAS`;
+
+  const btn = document.getElementById("scan-btn");
+  btn.disabled = false;
+  btn.textContent = "Re-analizar";
+
+  render();
+}
 
 /* ── FILTER ── */
-function setFilter(f,el){
-  activeFilter=f;
-  document.querySelectorAll(".fchip").forEach(c=>c.classList.remove("active"));
-  document.querySelectorAll(".stat-card").forEach(c=>c.classList.remove("active-filter"));
-  if(el) el.classList.add("active");
-  else{
-    const fc=document.querySelector(`.fchip[data-filter="${f}"]`);
-    if(fc) fc.classList.add("active");
-    else{const all=document.querySelector('.fchip[data-filter="all"]');if(all)all.classList.add("active");}
+function setFilter(f, el) {
+  activeFilter = f;
+  document.querySelectorAll(".fchip").forEach(c => c.classList.remove("active"));
+  if (el) el.classList.add("active");
+  else {
+    const fc = document.querySelector(`.fchip[data-f="${f}"]`);
+    if (fc) fc.classList.add("active");
+    else document.querySelector('.fchip[data-f="all"]')?.classList.add("active");
   }
-  const map={alto:"sc-r",medio:"sc-o",bajo:"sc-y",seguro:"sc-g"};
-  if(map[f]){const sc=document.getElementById(map[f]);if(sc)sc.classList.add("active-filter");}
   render();
 }
 
 /* ── RENDER LIST ── */
-function render(){
-  const q=document.getElementById("q").value.toLowerCase();
-  let list=APPS.filter(a=>a.name.toLowerCase().includes(q)||a.cat.includes(q));
-  if(activeFilter!=="all") list=list.filter(a=>a.risk===activeFilter);
-  const el=document.getElementById("app-list");
-  if(!list.length){
-    el.innerHTML=`<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">No se encontraron aplicaciones</div></div>`;
+function render() {
+  const q = document.getElementById("q").value.toLowerCase();
+  let list = APPS.filter(a => a.name.toLowerCase().includes(q) || a.cat.includes(q) || a.package.toLowerCase().includes(q));
+  if (activeFilter !== "all") list = list.filter(a => a.risk === activeFilter);
+
+  const el = document.getElementById("app-list");
+  if (!APPS.length && scanned) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">🎉</div><div class="empty-text">No se encontraron apps en este filtro</div></div>`;
     return;
   }
-  el.innerHTML=list.map(a=>{
-    const rColor=RSC(a.risk), rBg=RSBG(a.risk);
-    const selStyle=curApp===a.id?`style="--sel-color:${rColor};--sel-bg:${rBg}"`:""
-    return `<div class="app-row${curApp===a.id?" sel":""}" ${selStyle} onclick="openSheet(${a.id})">
-      <div class="app-icon" style="background:${a.color}18;border-color:${a.color}30">${a.icon}</div>
+  if (!APPS.length) return;
+  if (!list.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-text">No se encontraron aplicaciones</div></div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(a => {
+    const rColor = RSC(a.risk), rBg = RSBG(a.risk);
+    const selStyle = curApp === a.id ? `style="--sel-color:${rColor};--sel-bg:${rBg}"` : "";
+    const initials = a.name.replace(/[^a-zA-Z0-9]/g,'').substring(0,2).toUpperCase() || "??";
+    const bg = avatarBg(a.name);
+    const iconHtml = iconCache[a.package]
+      ? `<img src="${iconCache[a.package]}" alt="${a.name}"/>`
+      : `<span style="font-size:16px;font-weight:700">${initials}</span>`;
+
+    return `<div class="app-row${curApp===a.id?" sel":""}" ${selStyle} onclick="openSheet(${JSON.stringify(a.id)})">
+      <div class="app-icon-wrap" style="background:${bg}">${iconHtml}</div>
       <div class="app-info">
         <div class="app-name">${a.name}</div>
-        <div class="app-cat">${a.cat}${scanned?`<span style="opacity:.5"> · ${a.conns} conexiones</span>`:""}</div>
-        ${scanned?`<div class="score-bar-wrap">
-          <div class="score-bar-track"><div class="score-bar-fill" style="width:${a.score}%;background:${scoreColor(a.score)}"></div></div>
-        </div>`:""}
+        <div class="app-cat">${a.cat}${scanned?`<span style="opacity:.5"> · ${a.dangerousCount} perm. peligrosos</span>`:""}</div>
+        ${scanned?`<div class="score-bar-wrap"><div class="score-bar-track"><div class="score-bar-fill" style="width:${a.score}%;background:${SC(a.score)}"></div></div></div>`:""}
       </div>
       ${scanned?`<span class="risk-badge ${RBC(a.risk)}">${RL(a.risk)}</span>`:`<span class="rb-none">—</span>`}
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-    </div>`}).join("");
+    </div>`;
+  }).join("");
+
+  // Cargar íconos en background para las primeras 20 apps visibles
+  if (scanned) loadIcons(list.slice(0, 20));
 }
 
-/* ── OPEN/CLOSE SHEET ── */
-function openSheet(id){
-  curApp=id; render();
-  buildSheet(APPS.find(a=>a.id===id));
+/* ── CARGAR ÍCONOS EN BACKGROUND ── */
+function loadIcons(apps) {
+  apps.forEach(a => {
+    if (iconCache[a.package]) return;
+    setTimeout(() => {
+      try {
+        const icon = Android.getAppIcon(a.package);
+        if (icon && icon.startsWith("data:image")) {
+          iconCache[a.package] = icon;
+          // Actualizar solo el ícono en el DOM si la fila existe
+          const row = document.querySelector(`[onclick="openSheet(${JSON.stringify(a.id)})"] .app-icon-wrap`);
+          if (row) row.innerHTML = `<img src="${icon}" alt="${a.name}"/>`;
+        }
+      } catch(e) {}
+    }, 50);
+  });
+}
+
+/* ── OPEN SHEET ── */
+function openSheet(id) {
+  curApp = id; render();
+  const app = APPS.find(a => a.id === id);
+  if (!app) return;
+  buildSheet(app);
   document.getElementById("overlay").classList.add("open");
   document.getElementById("sheet").classList.add("open");
-  document.getElementById("sheet").scrollTop=0;
-  document.body.style.overflow="hidden";
+  document.getElementById("sheet").scrollTop = 0;
+  document.body.style.overflow = "hidden";
 }
-function closeSheet(){
+function closeSheet() {
   document.getElementById("overlay").classList.remove("open");
   document.getElementById("sheet").classList.remove("open");
-  document.body.style.overflow="";
+  document.body.style.overflow = "";
 }
 
 /* ── BUILD SHEET ── */
-function buildSheet(app){
-  const rColor=RSC(app.risk);
-  document.getElementById("sheet-head").innerHTML=`
+function buildSheet(app) {
+  const rColor = RSC(app.risk);
+  const initials = app.name.replace(/[^a-zA-Z0-9]/g,'').substring(0,2).toUpperCase() || "??";
+  const bg = avatarBg(app.name);
+  const iconHtml = iconCache[app.package]
+    ? `<img src="${iconCache[app.package]}" alt="${app.name}"/>`
+    : `<span style="font-size:22px;font-weight:700">${initials}</span>`;
+
+  document.getElementById("sheet-head").innerHTML = `
     <div class="sheet-top-row">
-      <div class="sheet-icon" style="background:${app.color}18;border-color:${app.color}35">${app.icon}</div>
+      <div class="sheet-icon-wrap" style="background:${bg}">${iconHtml}</div>
       <div class="sheet-info">
         <div class="sheet-name">${app.name}</div>
         <div class="sheet-cat">${app.cat}</div>
+        <div class="sheet-pkg">${app.package}</div>
         <div class="sheet-meta">
-          <span class="meta-pill">${app.size}</span>
-          <span class="meta-pill">Act. ${app.updated}</span>
-          <span class="meta-pill">${app.conns} conexiones</span>
+          <span class="meta-pill">v${app.version||"?"}</span>
+          <span class="meta-pill">${app.installed||"—"}</span>
+          <span class="meta-pill">${app.totalPerms} permisos</span>
         </div>
       </div>
-      <div class="score-block">
+      <div>
         <div class="score-ring ${SRC(app.risk)}">
           <span class="score-n">${app.score}</span>
           <span class="score-lbl">RIESGO</span>
@@ -705,185 +550,146 @@ function buildSheet(app){
     </div>
     <div class="global-bar">
       <div class="gb-row">
-        <span class="gb-label">Nivel de riesgo</span>
+        <span class="gb-label">Puntuación de riesgo</span>
         <span class="gb-score" style="color:${rColor}">${app.score}/100</span>
       </div>
       <div class="gb-track"><div class="gb-fill" style="width:${app.score}%;background:${rColor}"></div></div>
     </div>`;
 
-  const body=document.getElementById("sheet-body");
-  body.innerHTML=`
-    <div class="sub-sec">PERMISOS DETECTADOS</div>
-    <div class="perm-chips">
-      ${app.perms.map(p=>`<span class="pchip ${PC(p.l)}"><span class="pc-dot" style="background:currentColor"></span>${p.n}</span>`).join("")}
-    </div>
+  const permsHtml = app.perms && app.perms.length
+    ? app.perms.map(p => `<span class="pchip ${PC(p.level||p.l)}"><span class="pc-dot"></span>${p.name||p.n}</span>`).join("")
+    : `<span style="font-size:12px;color:var(--text3)">Sin permisos sensibles detectados</span>`;
 
-    <div class="sub-sec">ADVERTENCIAS DE SEGURIDAD</div>
-    <div class="warn-stack">
-      ${app.warns.map(w=>`
-        <div class="warn-card ${WCC(w.l)}">
-          <div class="w-icon ${WIC(w.l)}">${WSYM(w.l)}</div>
-          <div class="w-body">
-            <h4 class="${WTC(w.l)}">${w.t}</h4>
-            <p>${w.d}</p>
-            ${w.fix?`<p class="w-fix">${w.fix}</p>`:""}
-          </div>
-        </div>`).join("")}
-    </div>
+  const knownFlagHtml = app.knownFlag
+    ? `<div class="sub-sec">⚠️ APP CONOCIDA COMO RIESGOSA</div>
+       <div class="known-flag">
+         <div class="kf-icon">🚨</div>
+         <div class="kf-body">
+           <h4>Riesgo conocido documentado</h4>
+           <p>${app.knownFlag}</p>
+         </div>
+       </div>` : "";
 
-    <div class="sub-sec">DATOS RECOPILADOS</div>
-    <div class="data-tags">
-      ${app.data.map(d=>`<span class="dtag">${d}</span>`).join("")}
-    </div>
+  document.getElementById("sheet-body").innerHTML = `
+    <div class="sub-sec">PERMISOS SENSIBLES (${app.dangerousCount} peligrosos)</div>
+    <div class="perm-chips">${permsHtml}</div>
+
+    ${knownFlagHtml}
 
     <div class="sub-sec">ESTADÍSTICAS</div>
     <div class="stat-row-grid">
-      <div class="stat-mini">
-        <div class="sm-label">CONEXIONES ACTIVAS</div>
-        <div class="sm-value" style="color:${rColor}">${app.conns}</div>
-      </div>
-      <div class="stat-mini">
-        <div class="sm-label">PERMISOS</div>
-        <div class="sm-value" style="color:${rColor}">${app.perms.length}</div>
-      </div>
+      <div class="stat-mini"><div class="sm-label">SCORE</div><div class="sm-value" style="color:${rColor}">${app.score}/100</div></div>
+      <div class="stat-mini"><div class="sm-label">PELIGROSOS</div><div class="sm-value" style="color:${rColor}">${app.dangerousCount}</div></div>
+      <div class="stat-mini"><div class="sm-label">TOTAL PERMS</div><div class="sm-value">${app.totalPerms}</div></div>
     </div>
 
     <div class="sub-sec">ANÁLISIS CON IA</div>
     <div class="ai-card">
       <div class="ai-header">
         <div class="ai-dot"></div>
-        <span class="ai-label-text">Análisis de seguridad</span>
+        <span class="ai-label-text">Evaluación de seguridad</span>
       </div>
-      <div id="ai-out" class="ai-loading"><div class="ai-spin"></div> ${scanned?"Analizando con IA...":"Ejecuta el análisis para obtener la evaluación."}</div>
+      <div id="ai-out" class="ai-loading"><div class="ai-spin"></div> Analizando con IA...</div>
     </div>
 
     <div class="sub-sec">ACCIONES</div>
     <div class="action-row">
-      ${app.risk==="alto"?`<button class="act-btn ab-danger" onclick="closeSheet();sendPrompt('¿Cómo desinstalo o reemplazo ${app.name}? Dame alternativas más privadas y cómo migrar mis datos.')">Buscar alternativa a ${app.name} ↗</button>`:
-        app.risk==="medio"?`<button class="act-btn ab-orange" onclick="closeSheet();sendPrompt('Dame los pasos exactos para reducir al mínimo el riesgo de privacidad en ${app.name}.')">Reducir riesgo en ${app.name} ↗</button>`:""}
-      <button class="act-btn ab-outline" onclick="closeSheet();sendPrompt('Dame instrucciones paso a paso para revocar los permisos más peligrosos de ${app.name} en Android e iOS.')">Revocar permisos ↗</button>
+      ${app.risk==="alto"||app.knownFlag
+        ?`<button class="act-btn ab-danger" onclick="askAI('¿Cómo desinstalo ${app.name} (${app.package}) de forma segura? ¿Qué alternativa más privada existe?')">Buscar alternativa segura ↗</button>`
+        : app.risk==="medio"
+        ?`<button class="act-btn ab-orange" onclick="askAI('Dame pasos exactos para reducir el riesgo de privacidad de ${app.name} en Android.')">Reducir riesgo ↗</button>`
+        : ""}
+      <button class="act-btn ab-outline" onclick="askAI('Dame instrucciones paso a paso para revocar los permisos peligrosos de ${app.name} en Android.')">Cómo revocar permisos ↗</button>
     </div>`;
 
-  if(!scanned){
-    const el=document.getElementById("ai-out");
-    el.className="ai-text";
-    el.textContent="Presiona 'Analizar' primero para obtener la evaluación completa con inteligencia artificial.";
-    return;
-  }
-  if(aiCache[app.id]){
-    const el=document.getElementById("ai-out");
-    el.className="ai-text"; el.textContent=aiCache[app.id];
+  // IA
+  if (aiCache[app.id]) {
+    const el = document.getElementById("ai-out");
+    el.className = "ai-text"; el.textContent = aiCache[app.id];
   } else {
     callAI(app);
   }
+
+  // Cargar ícono en sheet si no está cargado
+  if (!iconCache[app.package]) {
+    setTimeout(() => {
+      try {
+        const icon = Android.getAppIcon(app.package);
+        if (icon && icon.startsWith("data:image")) {
+          iconCache[app.package] = icon;
+          const wrap = document.querySelector(".sheet-icon-wrap");
+          if (wrap) wrap.innerHTML = `<img src="${icon}" alt="${app.name}"/>`;
+        }
+      } catch(e) {}
+    }, 100);
+  }
 }
 
-/* ── AI CALL ── */
-async function callAI(app){
-  const el=document.getElementById("ai-out");
-  if(!el)return;
-  const perms=app.perms.map(p=>p.n).join(", ");
-  const warns=app.warns.filter(w=>w.l==="r"||w.l==="o").map(w=>w.t).join("; ");
-  try{
-    const res=await fetch("https://api.anthropic.com/v1/messages",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        model:"claude-sonnet-4-20250514",
-        max_tokens:1000,
-        messages:[{role:"user",content:`Eres un experto en ciberseguridad y privacidad digital. Analiza la app "${app.name}" (${app.cat}) para un usuario común en México/Latinoamérica.
-Permisos: ${perms}.
-Advertencias principales: ${warns}.
-Puntuación de riesgo: ${app.score}/100 (${app.risk}).
-
-En exactamente 3-4 oraciones cortas en español claro y directo:
-1. Explica por qué tiene esta puntuación de riesgo
-2. Cuál es el riesgo más grave para el usuario
-3. Si la app vale la pena usarla y en qué condiciones
-Sin markdown, sin listas, solo texto corrido.`}]
+/* ── AI ── */
+async function callAI(app) {
+  const el = document.getElementById("ai-out");
+  if (!el) return;
+  const permsStr = (app.perms || []).map(p => p.name||p.n).join(", ") || "ninguno relevante";
+  const knownFlag = app.knownFlag ? `Además, es una app conocida por: ${app.knownFlag}.` : "";
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{
+          role: "user",
+          content: `Eres experto en seguridad móvil Android. Analiza la app "${app.name}" (paquete: ${app.package}, categoría: ${app.cat}).
+Permisos sensibles detectados: ${permsStr}.
+Puntuación de riesgo calculada: ${app.score}/100 (nivel: ${app.risk}).
+${knownFlag}
+En 3-4 oraciones cortas en español claro, sin markdown:
+1. Por qué tiene este nivel de riesgo
+2. Cuál es el riesgo más concreto para el usuario
+3. Recomendación práctica sobre si usarla y cómo`
+        }]
       })
     });
-    const d=await res.json();
-    const txt=d.content?.find(b=>b.type==="text")?.text||"No se pudo generar el análisis en este momento.";
-    if(document.getElementById("ai-out")===el){
-      el.className="ai-text"; el.textContent=txt;
-      aiCache[app.id]=txt;
+    const d = await res.json();
+    const txt = d.content?.find(b => b.type === "text")?.text || "No se pudo generar el análisis.";
+    if (document.getElementById("ai-out") === el) {
+      el.className = "ai-text"; el.textContent = txt;
+      aiCache[app.id] = txt;
     }
-  }catch(e){
-    if(document.getElementById("ai-out")===el){
-      el.className="ai-text";
-      el.textContent="No se pudo conectar al motor de análisis. Revisa tu conexión a internet.";
+  } catch(e) {
+    if (document.getElementById("ai-out") === el) {
+      el.className = "ai-text";
+      el.textContent = "Sin conexión para análisis con IA. Revisa tu conexión a internet.";
     }
   }
 }
 
-/* ── SCAN ── */
-function scanAll(){
-  const btn=document.getElementById("scan-btn");
-  btn.textContent="Analizando..."; btn.classList.add("scanning");
-  const pw=document.getElementById("prog-wrap"),pf=document.getElementById("prog-fill"),pl=document.getElementById("prog-label");
-  pw.style.display="block";
-  let p=0,step=0;
-  const steps=["Leyendo permisos del sistema...","Verificando seguimiento activo...","Detectando conexiones externas...","Analizando comportamiento...","Evaluando riesgos de privacidad...","Generando clasificaciones...","Finalizando análisis..."];
-  const iv=setInterval(()=>{
-    p+=Math.random()*12+3;
-    if(p>100)p=100;
-    pf.style.width=p+"%";
-    pl.textContent=steps[Math.min(step++,steps.length-1)];
-    if(p>=100){clearInterval(iv);setTimeout(finishScan,400);}
-  },200);
-}
-
-function finishScan(){
-  scanned=true;
-  document.getElementById("prog-wrap").style.display="none";
-  const sg=document.getElementById("stats-grid");
-  sg.style.display="grid";
-  const c={alto:0,medio:0,bajo:0,seguro:0};
-  APPS.forEach(a=>c[a.risk]++);
-  document.getElementById("sr").textContent=c.alto;
-  document.getElementById("so").textContent=c.medio;
-  document.getElementById("sy").textContent=c.bajo;
-  document.getElementById("sg").textContent=c.seguro;
-  document.getElementById("sec-label").textContent="RESULTADOS DEL ANÁLISIS";
-  const btn=document.getElementById("scan-btn");
-  btn.textContent="Re-analizar"; btn.classList.remove("scanning");
-  render();
-  if(curApp){
-    const app=APPS.find(a=>a.id===curApp);
-    if(app) buildSheet(app);
+function askAI(prompt) {
+  closeSheet();
+  // Esto abre la pantalla de Claude en el sistema si está integrado,
+  // o muestra el prompt en una alerta para copiar
+  if (typeof Android !== 'undefined' && Android.openUrl) {
+    Android.openUrl("https://claude.ai/new?q=" + encodeURIComponent(prompt));
+  } else {
+    alert("Pregunta para Claude AI:\n\n" + prompt);
   }
 }
 
-/* ── PWA INSTALL ── */
-window.addEventListener("beforeinstallprompt",e=>{
-  e.preventDefault(); deferredPrompt=e;
-  document.getElementById("install-banner").classList.add("show");
-});
-document.getElementById("install-btn").addEventListener("click",async()=>{
-  if(!deferredPrompt)return;
-  deferredPrompt.prompt();
-  const{outcome}=await deferredPrompt.userChoice;
-  if(outcome==="accepted") document.getElementById("install-banner").classList.remove("show");
-  deferredPrompt=null;
-});
-window.addEventListener("appinstalled",()=>{
-  document.getElementById("install-banner").classList.remove("show");
-});
-
-/* ── SWIPE DOWN CLOSE ── */
-let startY=0;
-document.getElementById("sheet").addEventListener("touchstart",e=>{startY=e.touches[0].clientY},{passive:true});
-document.getElementById("sheet").addEventListener("touchmove",e=>{
-  if(e.touches[0].clientY-startY>70) closeSheet();
-},{passive:true});
-
-/* ── SERVICE WORKER ── */
-if("serviceWorker" in navigator){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
+function showError(msg) {
+  document.getElementById("app-list").innerHTML = `
+    <div class="empty">
+      <div class="empty-icon">⚠️</div>
+      <div class="empty-text">${msg}</div>
+    </div>`;
 }
 
-render();
+/* ── SWIPE DOWN ── */
+let startY = 0;
+document.getElementById("sheet").addEventListener("touchstart", e => { startY = e.touches[0].clientY; }, { passive: true });
+document.getElementById("sheet").addEventListener("touchmove", e => {
+  if (e.touches[0].clientY - startY > 70) closeSheet();
+}, { passive: true });
 </script>
 </body>
 </html>
